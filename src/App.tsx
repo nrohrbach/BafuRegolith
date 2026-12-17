@@ -24,5 +24,5 @@ const PLATFORM_LINKS = [
  * Die Seite wird über den URL-Hash gesteuert (#item=<id>, #datasets=<suche>), das funktioniert auf GitHub Pages.
  */
 export function App() {
-  return <CatalogPortalApp catalogUrl={CATALOG_URL} title="BAFU Geodaten (PoC)" links={PLATFORM_LINKS} />;
+  return <CatalogPortalApp catalogUrl={CATALOG_URL} title="Open Data des BAFU" links={PLATFORM_LINKS} />;
 }
