@@ -12,7 +12,18 @@ ohne `auth`. Es gibt keine Gruppen, kein Sharing und keinen Sign-in. Die Navigat
 
 ## Katalog
 
-Standard ist der produktive Katalog `https://data.bafu.admin.ch/geo/catalog.json`. Überschreiben:
+Die App lädt den Wurzelkatalog `public/catalog.json`. Er verlinkt als `child` zwei Kataloge, die Regolith-UI
+gemeinsam anzeigt (jede Quelle ist eine Kategorie):
+
+| Quelle | URL |
+|---|---|
+| BAFU Geodaten (produktiv) | `https://data.bafu.admin.ch/geo/catalog.json` |
+| Hydrologischer Atlas der Schweiz (HADES, PoC auf S3) | `https://ron-portolan-hades.s3.eu-central-1.amazonaws.com/hades/kataloge/catalog.json` |
+
+Einen Katalog ergänzen oder entfernen: `child`-Link in `public/catalog.json` ändern. Fällt ein Katalog aus
+(zum Beispiel wegen CORS), laden die übrigen trotzdem, im Browser erscheint eine Konsolenwarnung.
+
+Einen einzelnen Katalog direkt anzeigen:
 
 - lokal: `.env.local` mit `VITE_CATALOG_URL=https://…/catalog.json`
 - GitHub Actions: Repository-Variable `CATALOG_URL` (Settings → Secrets and variables → Actions → Variables)
@@ -23,6 +34,7 @@ unterstützen (`Access-Control-Allow-Origin`, `Access-Control-Allow-Headers: Ran
 
 ```bash
 curl -sI -H "Origin: https://nrohrbach.github.io" https://data.bafu.admin.ch/geo/catalog.json
+curl -sI -H "Origin: https://nrohrbach.github.io" https://ron-portolan-hades.s3.eu-central-1.amazonaws.com/hades/kataloge/catalog.json
 ```
 
 ## Entwicklung
@@ -43,5 +55,6 @@ Jeder Push auf `main` baut und deployt via GitHub Actions nach
 - UI-Texte sind englisch, das Standard-Theme ist nicht Bund-CI (Anpassung über `--rgl-*`-Tokens möglich).
 - COGs werden nur in EPSG:3857 gezeichnet, andere (z. B. LV95) bleiben «download only».
 - GeoParquet wird im Browser komplett gelesen (Tabellen, Charts und Suche bis 25 MB); grosse Vektordaten als PMTiles.
+- HADES-Katalog liegt im Sandbox-Bucket (PoC), die URL kann sich ändern; LV03-Raster werden nicht gezeichnet.
 - Standard-Basemap ist OpenFreeMap, ein Drittdienst, der IP-Adressen der Besuchenden sieht.
 - Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.61.0`); die API kann sich bis 1.0 ändern.

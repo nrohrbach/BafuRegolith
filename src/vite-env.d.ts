@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** URL des Portolan-Katalogs (catalog.json). Standard: produktiver BAFU-Katalog. */
+  /** URL eines einzelnen Portolan-Katalogs (catalog.json). Standard: Wurzelkatalog des PoC (public/catalog.json). */
   readonly VITE_CATALOG_URL?: string;
 }
 

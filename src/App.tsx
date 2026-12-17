@@ -1,8 +1,12 @@
 import { CatalogPortalApp } from "@earthal-labs/regolith-ui";
 
-/** Produktiver BAFU-Portolan-Katalog; per VITE_CATALOG_URL überschreibbar (z. B. für den PoC-Katalog auf S3). */
+/**
+ * Wurzelkatalog des PoC (public/catalog.json): verlinkt als `child` den produktiven BAFU-Portolan-Katalog und den
+ * Hydrologischen Atlas (HADES). Per VITE_CATALOG_URL lässt sich stattdessen direkt ein einzelner Katalog anzeigen.
+ */
+const ROOT_CATALOG_URL = new URL(`${import.meta.env.BASE_URL}catalog.json`, window.location.href).href;
 // `||` statt `??`: Ist die Actions-Variable nicht gesetzt, kommt ein leerer String an, der den Standard nicht ersetzen darf.
-const CATALOG_URL = import.meta.env.VITE_CATALOG_URL || "https://data.bafu.admin.ch/geo/catalog.json";
+const CATALOG_URL = import.meta.env.VITE_CATALOG_URL || ROOT_CATALOG_URL;
 
 /**
  * Lese-Portal ohne Backend: Datasets (Data Catalog), Item-Seiten und die Karte pro Item.

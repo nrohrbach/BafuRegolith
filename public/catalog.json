@@ -1,0 +1,23 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "id": "bafu-regolith",
+  "title": "BAFU Geodaten (PoC)",
+  "description": "Wurzelkatalog des PoC: produktiver BAFU-Portolan-Katalog und Hydrologischer Atlas der Schweiz (HADES). Die Kataloge werden als child-Links eingebunden, damit Regolith-UI sie gemeinsam anzeigt.",
+  "links": [
+    { "rel": "root", "href": "./catalog.json", "type": "application/json" },
+    { "rel": "self", "href": "./catalog.json", "type": "application/json" },
+    {
+      "rel": "child",
+      "href": "https://data.bafu.admin.ch/geo/catalog.json",
+      "type": "application/json",
+      "title": "BAFU Geodaten"
+    },
+    {
+      "rel": "child",
+      "href": "https://ron-portolan-hades.s3.eu-central-1.amazonaws.com/hades/kataloge/catalog.json",
+      "type": "application/json",
+      "title": "Hydrologischer Atlas der Schweiz (HADES)"
+    }
+  ]
+}
