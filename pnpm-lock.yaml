@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@earthal-labs/regolith-ui':
         specifier: git+https://github.com/earthal-labs/regolith-ui.git#v0.61.0
-        version: git+https://git@github.com:earthal-labs/regolith-ui.git#838cc4b448776c91622379cbd8f6525cd8465655(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: git+https://github.com/earthal-labs/regolith-ui.git#838cc4b448776c91622379cbd8f6525cd8465655(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       maplibre-gl:
         specifier: ^6
         version: 6.22.0(@types/react@19.3.4)(react@19.3.1)
@@ -39,8 +39,8 @@ importers:
 
 packages:
 
-  '@earthal-labs/regolith-ui@git+https://git@github.com:earthal-labs/regolith-ui.git#838cc4b448776c91622379cbd8f6525cd8465655':
-    resolution: {commit: 838cc4b448776c91622379cbd8f6525cd8465655, repo: git@github.com:earthal-labs/regolith-ui.git, type: git}
+  '@earthal-labs/regolith-ui@git+https://github.com/earthal-labs/regolith-ui.git#838cc4b448776c91622379cbd8f6525cd8465655':
+    resolution: {commit: 838cc4b448776c91622379cbd8f6525cd8465655, repo: https://github.com/earthal-labs/regolith-ui.git, type: git}
     version: 0.61.0
     engines: {node: '>=20'}
     peerDependencies:
@@ -560,7 +560,7 @@ packages:
 
 snapshots:
 
-  '@earthal-labs/regolith-ui@git+https://git@github.com:earthal-labs/regolith-ui.git#838cc4b448776c91622379cbd8f6525cd8465655(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@earthal-labs/regolith-ui@git+https://github.com/earthal-labs/regolith-ui.git#838cc4b448776c91622379cbd8f6525cd8465655(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@geomatico/maplibre-cog-protocol': 0.10.0(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))
       geotiff: 3.0.5
