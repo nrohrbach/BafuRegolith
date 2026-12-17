@@ -37,6 +37,12 @@ curl -sI -H "Origin: https://nrohrbach.github.io" https://data.bafu.admin.ch/geo
 curl -sI -H "Origin: https://nrohrbach.github.io" https://ron-portolan-hades.s3.eu-central-1.amazonaws.com/hades/kataloge/catalog.json
 ```
 
+## Verweise auf die Datenplattform
+
+In der Kopfzeile verlinkt `App.tsx` (`PLATFORM_LINKS`) drei Seiten der BAFU-Datenplattform: Dokumentation,
+Abfragen (GraphiQL) und den Download-Builder. Die Referenz (API, Filter, Ratenbegrenzung) wird bewusst nicht
+kopiert, damit es eine einzige Quelle gibt.
+
 ## Entwicklung
 
 ```bash
