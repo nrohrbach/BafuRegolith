@@ -1,0 +1,34 @@
+{
+  "name": "bafu-regolith",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PoC: BAFU-Datenkatalog (Portal, Data Catalog, Item-Seiten) auf Basis von Regolith-UI und dem BAFU-Portolan-Katalog",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@earthal-labs/regolith-ui": "git+https://github.com/earthal-labs/regolith-ui.git#v0.61.0",
+    "maplibre-gl": "^6",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@earthal-labs/regolith-ui"
+    ]
+  }
+}
