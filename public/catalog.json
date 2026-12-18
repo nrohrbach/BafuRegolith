@@ -5,8 +5,16 @@
   "title": "Open Data des BAFU",
   "description": "Wurzelkatalog des PoC: produktiver BAFU-Portolan-Katalog und Hydrologischer Atlas der Schweiz (HADES). Die Kataloge werden als child-Links eingebunden, damit Regolith-UI sie gemeinsam anzeigt.",
   "links": [
-    { "rel": "root", "href": "./catalog.json", "type": "application/json" },
-    { "rel": "self", "href": "./catalog.json", "type": "application/json" },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
     {
       "rel": "child",
       "href": "https://data.bafu.admin.ch/geo/catalog.json",
@@ -19,5 +27,30 @@
       "type": "application/json",
       "title": "Hydrologischer Atlas der Schweiz (HADES)"
     }
-  ]
+  ],
+  "regolith:viewer": {
+    "basemaps": {
+      "basemaps": [
+        {
+          "id": "swisstopo-light",
+          "title": "Basiskarte hell",
+          "url": "https://vectortiles.geo.admin.ch/styles/ch.swisstopo.lightbasemap.vt/style.json",
+          "attribution": "© swisstopo"
+        },
+        {
+          "id": "swisstopo-basemap",
+          "title": "Basiskarte",
+          "url": "https://vectortiles.geo.admin.ch/styles/ch.swisstopo.basemap.vt/style.json",
+          "attribution": "© swisstopo"
+        },
+        {
+          "id": "swisstopo-imagery",
+          "title": "Luftbild",
+          "url": "https://vectortiles.geo.admin.ch/styles/ch.swisstopo.imagerybasemap.vt/style.json",
+          "attribution": "© swisstopo"
+        }
+      ],
+      "default": "swisstopo-light"
+    }
+  }
 }

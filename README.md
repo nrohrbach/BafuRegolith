@@ -56,11 +56,35 @@ pnpm build     # Typecheck + Production-Build nach dist/
 Jeder Push auf `main` baut und deployt via GitHub Actions nach
 <https://nrohrbach.github.io/BafuRegolith/>. Einmalig einstellen: Settings → Pages → Source: **GitHub Actions**.
 
+## Basemap
+
+Die Karten öffnen auf den swisstopo-Vector-Tiles (Basiskarte hell, Basiskarte, Luftbild), wie im Portolan Browser.
+Das ist reine Konfiguration im Wurzelkatalog (`"regolith:viewer".basemaps` in `public/catalog.json`), es gibt dafür
+keinen Code. Die öffentlichen Regolith-Basemaps (OpenFreeMap) bleiben zusätzlich wählbar. Mit
+`"allowOnline": false` lassen sie sich abschalten, dann blockiert Regolith alle Basemap-Anfragen an fremde Hosts
+(Achtung: Das Luftbild könnte Tiles von einem anderen swisstopo-Host laden und wäre dann leer).
+
+swisstopo verlangt auf jeder Karte eine Quellenangabe («© swisstopo»). Bei Style-Basemaps übernimmt Regolith-UI
+die Angabe aus dem Style selbst, deshalb im Browser unten rechts prüfen, ob sie erscheint.
+
+## Katalog prüfen
+
+Regolith-UI bringt einen Prüfer mit, der testet, ob ein Server einen Katalog für den Browser ausliefern kann
+(Cross-Origin-Zugriff, Byte-Ranges, CORS-Header):
+
+```bash
+pnpm exec regolith-check-catalog https://data.bafu.admin.ch/geo/catalog.json
+```
+
 ## Bekannte Grenzen (Regolith-UI v0)
 
-- UI-Texte sind englisch, das Standard-Theme ist nicht Bund-CI (Anpassung über `--rgl-*`-Tokens möglich).
+- Die Oberfläche gibt es seit Regolith-UI 0.64 auf Deutsch, Französisch, Englisch und Spanisch (Sprache nach Browser,
+  Menü in der Kopfzeile). Die Links in der Kopfzeile (`PLATFORM_LINKS`) sind fest deutsch. Das Standard-Theme ist
+  nicht Bund-CI (Anpassung über `--rgl-*`-Tokens möglich).
 - COGs werden nur in EPSG:3857 gezeichnet, andere (z. B. LV95) bleiben «download only».
-- GeoParquet wird im Browser komplett gelesen (Tabellen, Charts und Suche bis 25 MB); grosse Vektordaten als PMTiles.
+- GeoParquet über 25 MB wird nicht ganz gezeichnet, dafür PMTiles publizieren; die Tabelle blättert grosse Dateien
+  seitenweise (ohne Suche und Sortierung).
 - HADES-Katalog liegt im Sandbox-Bucket (PoC), die URL kann sich ändern; LV03-Raster werden nicht gezeichnet.
-- Standard-Basemap ist OpenFreeMap, ein Drittdienst, der IP-Adressen der Besuchenden sieht.
-- Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.61.0`); die API kann sich bis 1.0 ändern.
+- Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.66.0`); die API kann sich bis 1.0 ändern.
+- Nach jedem `pnpm install` mit geänderter Regolith-Version prüfen, dass im `pnpm-lock.yaml` die Regolith-UI-URL
+  `https://github.com/…` lautet und nicht `git@github.com:…` (sonst schlägt der Deploy auf dem Runner fehl).
