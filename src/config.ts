@@ -18,4 +18,5 @@ export const PLATFORM_LINKS = [
 
 /** Portal (Katalog, Item-Seiten) und allgemeine Karte sind zwei Seiten derselben Site. */
 export const PORTAL_HREF = import.meta.env.BASE_URL;
-export const MAP_HREF = `${import.meta.env.BASE_URL}map.html`;
+// Regolith öffnet die Karte standardmässig über Nordamerika. Der Hash `#map=zoom/lat/lng` (Regolith-Standard) startet auf der Schweiz.
+export const MAP_HREF = `${import.meta.env.BASE_URL}map.html#map=7.3/46.80/8.23`;

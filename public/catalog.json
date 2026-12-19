@@ -51,6 +51,17 @@
         }
       ],
       "default": "swisstopo-light"
-    }
+    },
+    "bookmarks": [
+      {
+        "name": "Schweiz",
+        "bbox": [
+          5.96,
+          45.82,
+          10.49,
+          47.81
+        ]
+      }
+    ]
   }
 }
