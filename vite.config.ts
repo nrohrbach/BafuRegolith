@@ -5,4 +5,6 @@ import { defineConfig } from "vite";
 export default defineConfig(({ command }) => ({
   base: command === "build" ? "/BafuRegolith/" : "/",
   plugins: [react()],
+  // Zwei Seiten: Portal (index.html) und allgemeine Karte (map.html).
+  build: { rollupOptions: { input: { main: "index.html", map: "map.html" } } },
 }));

@@ -56,6 +56,12 @@ pnpm build     # Typecheck + Production-Build nach dist/
 Jeder Push auf `main` baut und deployt via GitHub Actions nach
 <https://nrohrbach.github.io/BafuRegolith/>. Einmalig einstellen: Settings → Pages → Source: **GitHub Actions**.
 
+## Karte
+
+Zwei Seiten: das Portal (`index.html`) und die allgemeine Karte (`map.html`, Regolith-Vorlage `CatalogExplorerApp`).
+Beide teilen Katalog und Header-Links (`src/config.ts`). «Karte» in der Kopfzeile des Portals führt zur Karte, dort
+führt der Name der Site zurück. Pro Datensatz öffnet «Open in map» weiterhin die Karte mit diesem Layer.
+
 ## Basemap
 
 Die Karten öffnen auf den swisstopo-Vector-Tiles (Basiskarte hell, Basiskarte, Luftbild), wie im Portolan Browser.
