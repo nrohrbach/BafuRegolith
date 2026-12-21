@@ -59,8 +59,10 @@ Jeder Push auf `main` baut und deployt via GitHub Actions nach
 ## Karte
 
 Zwei Seiten: das Portal (`index.html`) und die allgemeine Karte (`map.html`, Regolith-Vorlage `CatalogExplorerApp`).
-Beide teilen Katalog und Header-Links (`src/config.ts`). «Karte» in der Kopfzeile des Portals führt zur Karte, dort
-führt der Name der Site zurück. Pro Datensatz öffnet «Open in map» weiterhin die Karte mit diesem Layer.
+Beide teilen Katalog und Header-Links (`src/config.ts`). Das Portal kennt die Karte über `mapHref` und zeigt den
+Reiter «Karte» sowie pro Datensatz «In Karte öffnen»; dort führt `portalHref` zurück. Die Karte öffnet auf der Schweiz:
+`"regolith:viewer".view` verweist im Wurzelkatalog auf das Lesezeichen «Schweiz». Ohne Angabe öffnet Regolith seit 0.84
+auf dem Gebiet der Katalogdaten.
 
 ## Basemap
 
@@ -91,6 +93,6 @@ pnpm exec regolith-check-catalog https://data.bafu.admin.ch/geo/catalog.json
 - GeoParquet über 25 MB wird nicht ganz gezeichnet, dafür PMTiles publizieren; die Tabelle blättert grosse Dateien
   seitenweise (ohne Suche und Sortierung).
 - HADES-Katalog liegt im Sandbox-Bucket (PoC), die URL kann sich ändern; LV03-Raster werden nicht gezeichnet.
-- Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.66.0`); die API kann sich bis 1.0 ändern.
+- Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.84.0`); die API kann sich bis 1.0 ändern.
 - Nach jedem `pnpm install` mit geänderter Regolith-Version prüfen, dass im `pnpm-lock.yaml` die Regolith-UI-URL
   `https://github.com/…` lautet und nicht `git@github.com:…` (sonst schlägt der Deploy auf dem Runner fehl).
