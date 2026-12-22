@@ -93,6 +93,6 @@ pnpm exec regolith-check-catalog https://data.bafu.admin.ch/geo/catalog.json
 - GeoParquet über 25 MB wird nicht ganz gezeichnet, dafür PMTiles publizieren; die Tabelle blättert grosse Dateien
   seitenweise (ohne Suche und Sortierung).
 - HADES-Katalog liegt im Sandbox-Bucket (PoC), die URL kann sich ändern; LV03-Raster werden nicht gezeichnet.
-- Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.84.0`); die API kann sich bis 1.0 ändern.
+- Die Version von Regolith-UI ist auf einen Tag gepinnt (`v0.86.0`); die API kann sich bis 1.0 ändern.
 - Nach jedem `pnpm install` mit geänderter Regolith-Version prüfen, dass im `pnpm-lock.yaml` die Regolith-UI-URL
   `https://github.com/…` lautet und nicht `git@github.com:…` (sonst schlägt der Deploy auf dem Runner fehl).

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@earthal-labs/regolith-ui':
-        specifier: git+https://github.com/earthal-labs/regolith-ui.git#v0.84.0
-        version: git+https://github.com/earthal-labs/regolith-ui.git#afc8de9c583620ea9045e43f230862348be8d570(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: git+https://github.com/earthal-labs/regolith-ui.git#v0.86.0
+        version: git+https://github.com/earthal-labs/regolith-ui.git#2077d510742b5bfd48832609e752dbd9c2b99982(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       maplibre-gl:
         specifier: ^6
         version: 6.22.0(@types/react@19.3.4)(react@19.3.1)
@@ -39,9 +39,9 @@ importers:
 
 packages:
 
-  '@earthal-labs/regolith-ui@git+https://github.com/earthal-labs/regolith-ui.git#afc8de9c583620ea9045e43f230862348be8d570':
-    resolution: {commit: afc8de9c583620ea9045e43f230862348be8d570, repo: https://github.com/earthal-labs/regolith-ui.git, type: git}
-    version: 0.84.0
+  '@earthal-labs/regolith-ui@git+https://github.com/earthal-labs/regolith-ui.git#2077d510742b5bfd48832609e752dbd9c2b99982':
+    resolution: {commit: 2077d510742b5bfd48832609e752dbd9c2b99982, repo: https://github.com/earthal-labs/regolith-ui.git, type: git}
+    version: 0.86.0
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -579,7 +579,7 @@ packages:
 
 snapshots:
 
-  '@earthal-labs/regolith-ui@git+https://github.com/earthal-labs/regolith-ui.git#afc8de9c583620ea9045e43f230862348be8d570(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@earthal-labs/regolith-ui@git+https://github.com/earthal-labs/regolith-ui.git#2077d510742b5bfd48832609e752dbd9c2b99982(@types/react@19.3.4)(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@geomatico/maplibre-cog-protocol': 0.10.0(maplibre-gl@6.22.0(@types/react@19.3.4)(react@19.3.1))
       '@protomaps/basemaps': 5.7.2
